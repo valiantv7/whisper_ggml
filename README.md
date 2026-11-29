@@ -105,12 +105,14 @@ for (final segment in result?.transcription.segments ?? []) {
 This detects turn boundaries; it does not label or count speakers. With
 regular models `diarize` has no effect.
 
-The model is downloaded automatically on first use. Non-WAV input is
-converted with the bundled FFmpeg — except on Windows and Linux, where
-FFmpeg is not bundled: an `ffmpeg` executable on `PATH` is used when
-present (on Linux, `apt install ffmpeg` or equivalent), otherwise the
-input must already be a 16 kHz mono WAV (the format the `record` package
-produces with `AudioEncoder.wav`, `sampleRate: 16000`, `numChannels: 1`).
+The model is downloaded automatically on first use. There is no bundled
+transcoder, so `transcribe` expects the input to already be a 16 kHz mono
+WAV, the format the `record` package produces with `AudioEncoder.wav`,
+`sampleRate: 16000`, `numChannels: 1`. On Windows and Linux a compressed
+input is still converted when an `ffmpeg` executable is on `PATH` (on Linux,
+`apt install ffmpeg` or equivalent); elsewhere the file is passed through
+unconverted, and the native layer rejects anything that is not 16 kHz mono
+(or stereo) 16-bit PCM.
 
 ## Live (streaming) transcription
 

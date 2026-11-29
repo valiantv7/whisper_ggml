@@ -1,3 +1,7 @@
+## 2.10.1
+
+* Removed the bundled FFmpeg (`ffmpeg_kit_flutter_new_min`). `transcribe` no longer transcodes input on macOS, iOS or Android: it now passes through a file that is already a 16 kHz 16-bit mono/stereo PCM WAV and otherwise hands the original to the native layer, which rejects anything else. Record straight to that format (the `record` package's `AudioEncoder.wav`, `sampleRate: 16000`, `numChannels: 1`) instead of a compressed format. Windows and Linux behaviour is unchanged: a compressed input is still converted when `ffmpeg` is on `PATH`. Dropping the plugin also removes its Android `compileSdk` 35+ constraint
+
 ## 2.10.0
 
 * Swift Package Manager support on iOS and macOS ([#34](https://github.com/sk3llo/whisper_ggml/issues/34)). Apps with SPM enabled (the default since Flutter 3.44) now build the plugin as a Swift package instead of falling back to CocoaPods; CocoaPods keeps working. Both build the same sources with the same settings (C++20, `-O3`, Accelerate) into a dynamic `whisper-ggml` / `whisper_ggml` framework. The native sources moved from `ios/Classes` and `macos/Classes` to `ios/whisper_ggml/Sources/whisper_ggml` and `macos/whisper_ggml/Sources/whisper_ggml`, the layout SPM requires
