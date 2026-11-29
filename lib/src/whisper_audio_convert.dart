@@ -1,7 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:universal_io/io.dart';
 
 /// Class used to convert any audio file to wav
 class WhisperAudioConvert {

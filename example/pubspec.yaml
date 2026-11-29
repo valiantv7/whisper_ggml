@@ -5,13 +5,14 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.7.0
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
     sdk: flutter
 
-  cupertino_icons: ^1.0.8
+  # Material widgets, extracted from the Flutter SDK in 3.47
+  material_ui: ^1.0.0
   # Audio recorder
   record: ^6.0.0
   # Get local path

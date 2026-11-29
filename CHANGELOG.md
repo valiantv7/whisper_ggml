@@ -1,6 +1,9 @@
 ## 2.10.1
 
 * Removed the bundled FFmpeg (`ffmpeg_kit_flutter_new_min`). `transcribe` no longer transcodes input on macOS, iOS or Android: it now passes through a file that is already a 16 kHz 16-bit mono/stereo PCM WAV and otherwise hands the original to the native layer, which rejects anything else. Record straight to that format (the `record` package's `AudioEncoder.wav`, `sampleRate: 16000`, `numChannels: 1`) instead of a compressed format. Windows and Linux behaviour is unchanged: a compressed input is still converted when `ffmpeg` is on `PATH`. Dropping the plugin also removes its Android `compileSdk` 35+ constraint
+* Pruned unused dependencies: dropped `plugin_platform_interface` and the `ffigen` dev dependency (FFI bindings are hand-written), and the example's `cupertino_icons`. Fixed the lint setup, which pointed `analysis_options.yaml` at `flutter_lints` while the package depended on `very_good_analysis`: the dev dependency is now `flutter_lints`, so `flutter analyze` no longer warns that the included ruleset cannot be found
+* Dropped `universal_io` in favour of `dart:io` (`whisper.dart`, `whisper_live.dart`, `whisper_controller.dart`, `whisper_audio_convert.dart`). The package only targets Android, iOS, macOS, Windows and Linux, so the web-compatible `universal_io` shim was never needed
+* Flutter 3.50 compatibility. The example now imports Material from `package:material_ui/material_ui.dart` — `package:flutter/material.dart` is deprecated since 3.47 — and its Android toolchain is bumped to the 3.50 template versions (Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.20, `compilerOptions.jvmTarget`). The plugin's Android build now uses AGP 9.3.1 and `minSdk` instead of the removed `minSdkVersion` DSL, and `.fvmrc` pins Flutter 3.50.0
 
 ## 2.10.0
 

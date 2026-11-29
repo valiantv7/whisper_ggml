@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:universal_io/io.dart';
 
 /// Native streaming bindings.
 typedef _StreamStartNative = Pointer<Utf8> Function(Pointer<Utf8> body);

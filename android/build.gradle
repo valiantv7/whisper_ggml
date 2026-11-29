@@ -9,7 +9,7 @@ buildscript {
 
     dependencies {
         // The Android Gradle Plugin knows how to build native code with the NDK.
-        classpath 'com.android.tools.build:gradle:8.4.2'
+        classpath 'com.android.tools.build:gradle:9.3.1'
     }
 }
 
@@ -42,11 +42,9 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 24
-        // Merged into consuming apps' R8 config: without these, release
-        // builds can strip the bundled ffmpeg-kit classes, whose failed
-        // registration aborts the plugin registrant and breaks unrelated
-        // plugin channels (e.g. path_provider). See issue #16.
+        minSdk 24
+        // Merged into consuming apps' R8 config: keeps the native method
+        // names the JNI registration needs. See consumer-rules.pro.
         consumerProguardFiles 'consumer-rules.pro'
         ndk {
             // Flutter does not currently support building for x86 Android (See Issue 9253).
